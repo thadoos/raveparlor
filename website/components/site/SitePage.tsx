@@ -8,6 +8,7 @@ import { ServiceMenu } from "@/components/services/ServiceMenu";
 import { ServicesOverview } from "@/components/services/ServicesOverview";
 import { ServicesProvider } from "@/components/services/ServicesProvider";
 import { HeroPair } from "@/components/slides/HeroPair";
+import { HeroVideo } from "@/components/slides/HeroVideo";
 import { ParlorSlide } from "@/components/slides/ParlorSlide";
 import { ReviewsSlide } from "@/components/slides/ReviewsSlide";
 import { SplitSlide } from "@/components/slides/SplitSlide";
@@ -31,6 +32,7 @@ export function SitePage({ view }: SitePageProps) {
           <Deck>
             <h1 className="sr">Rave’s Parlor London – hair salon</h1>
             <HeroPair left={images.heroLeft} right={images.heroRight} hero={hero} />
+            <HeroVideo large={images.parlor} small={images.split} />
             <SplitSlide image={images.split} />
             <ParlorSlide site={site} image={images.parlor} />
             <ReviewsSlide site={site} reviews={reviews} />
