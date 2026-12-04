@@ -72,6 +72,11 @@
   grid-row: 2;
 }
 
+/* logo, address and hours over the large photo (desktop only for now) */
+.largeTile :global(.wordmark-logo) {
+  width: min(72%, 560px);
+}
+
 .fill {
   position: absolute;
   inset: 0;
@@ -103,5 +108,8 @@
   }
   .tile {
     border-radius: 14px;
+  }
+  .overlay {
+    display: none;
   }
 }

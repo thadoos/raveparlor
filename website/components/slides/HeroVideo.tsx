@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { cx } from "@/lib/cx";
 import type { ResolvedImage } from "@/lib/content/view";
+import type { SiteInfo } from "@/lib/data/site";
+import { formatAddressShort, formatHoursSummary } from "@/lib/format";
 import { REDUCED_MOTION_QUERY } from "@/lib/deck/constants";
 import styles from "./HeroVideo.module.css";
 
@@ -11,11 +13,12 @@ const VIDEO_SRC = "/videos/hero.mp4";
 const POSTER_SRC = "/videos/hero-poster.jpg";
 
 interface HeroVideoProps {
+  site: SiteInfo;
   large: ResolvedImage;
   small: ResolvedImage;
 }
 
-export function HeroVideo({ large, small }: HeroVideoProps) {
+export function HeroVideo({ site, large, small }: HeroVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -43,6 +46,18 @@ export function HeroVideo({ large, small }: HeroVideoProps) {
             className={styles.fill}
             style={{ objectPosition: large.position }}
           />
+          <div className={styles.overlay}>
+            <div className="scrim"></div>
+            <div className="wordmark" aria-hidden="true">
+              <span className="wordmark-logo">
+                <span className="logo-mark"></span>
+              </span>
+            </div>
+            <div className="cap">
+              <strong>{formatAddressShort(site)}</strong>
+              {formatHoursSummary(site, " · ")}
+            </div>
+          </div>
         </div>
         <div className={cx(styles.tile, styles.videoTile)}>
           <video
