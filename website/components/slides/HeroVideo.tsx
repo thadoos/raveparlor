@@ -42,8 +42,8 @@ export function HeroVideo({ site, large, small }: HeroVideoProps) {
             src={large.src}
             alt={large.alt}
             fill
-            sizes="(max-width: 820px) 50vw, 66vw"
-            className={styles.fill}
+            sizes="(max-width: 820px) 100vw, 66vw"
+            className={cx(styles.fill, styles.largeImage)}
             style={{ objectPosition: large.position }}
           />
           <div className={styles.overlay}>

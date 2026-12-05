@@ -1,6 +1,108 @@
+/* registered so the clip edges and corner radius can be transitioned on their own */
+@property --clip-top {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --clip-right {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --clip-bottom {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --clip-left {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --clip-radius {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* The photo window of the previous section's bottom-left tile on phones (HeroVideo.module.css):
+   inset from the slide's top, right, bottom and left. Keep in step with that layout. */
+.slide {
+  --tile-top: calc(var(--head-h) + 4px + (100% - var(--head-h) - 4px - 22px) * 0.6 + 10px);
+}
+
 @media (max-width: 820px) {
-  /* next/image sets object-position inline, so overriding it needs !important */
   .reception {
     object-position: 38% 50% !important;
+  }
+
+  /* phone: instead of sliding up, the photo grows out of that tile to fill the screen. The deck
+     still "moves" the slide (and waits for its fallback timer), so its transform is pinned and the
+     reveal is a clip-path keyed off the deck's classes. The deck writes inline `transition` styles
+     on the moving slide (none, then transform-only), so ours has to be !important to run:
+       parked / pre      the tile window, hidden
+       arriving (moving) full screen
+       leaving back      (is-current + moving) back to the tile window */
+  .slide {
+    --clip-top: var(--tile-top);
+    --clip-right: calc(50% + 5px);
+    --clip-bottom: 12px;
+    --clip-left: 12px;
+    --clip-radius: 14px;
+    transform: none !important;
+    clip-path: inset(
+      var(--clip-top) var(--clip-right) var(--clip-bottom) var(--clip-left) round var(--clip-radius)
+    );
+    /* the edges grow with the ease; the corners stay rounded until the very end of it */
+    transition:
+      --clip-top 0.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+      --clip-right 0.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+      --clip-bottom 0.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+      --clip-left 0.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+      --clip-radius 0.08s linear 0.52s !important;
+  }
+  .slide:global(.pre) {
+    visibility: hidden;
+  }
+  .slide:global(.is-current),
+  .slide:global(.is-under),
+  .slide:global(.moving) {
+    --clip-top: 0px;
+    --clip-right: 0px;
+    --clip-bottom: 0px;
+    --clip-left: 0px;
+    --clip-radius: 0px;
+  }
+  .slide:global(.is-current):global(.moving) {
+    --clip-top: var(--tile-top);
+    --clip-right: calc(50% + 5px);
+    --clip-bottom: 12px;
+    --clip-left: 12px;
+    --clip-radius: 14px;
+    /* shrinking back: rounded again straight away */
+    transition:
+      --clip-top 0.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+      --clip-right 0.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+      --clip-bottom 0.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+      --clip-left 0.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+      --clip-radius 0.1s linear !important;
+  }
+
+  /* shrinking back into the tile: drop the text right away so the tile never carries it */
+  .slide:global(.is-current):global(.moving) :global(.wordmark),
+  .slide:global(.is-current):global(.moving) :global(.cap) {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  /* no zoom-in while it grows, so it matches the tile it grows from */
+  :global(.pre) :global(.layer) .reception {
+    transform: none;
+  }
+}
+
+@media (max-width: 820px) and (prefers-reduced-motion: reduce) {
+  .slide {
+    transition: none !important;
   }
 }

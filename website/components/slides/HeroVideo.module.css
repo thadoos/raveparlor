@@ -88,6 +88,18 @@
 @media (max-width: 820px) {
   .slide {
     padding: calc(var(--head-h) + 4px) 12px 12px;
+    container-type: size;
+  }
+  /* the bottom-left tile shows a window of the full-screen parlor photo (laid out at the slide's
+     size and offset to this tile), so the next section can grow out of it seamlessly.
+     ParlorSlide.module.css derives its clip from the same geometry. */
+  .largeImage {
+    inset: auto;
+    top: calc(-1 * (var(--head-h) + 4px + (100cqh - var(--head-h) - 4px - 22px) * 0.6 + 10px));
+    left: -12px;
+    width: 100cqw;
+    height: 100cqh;
+    object-position: 38% 50% !important;
   }
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -33,8 +33,8 @@ export function SitePage({ view }: SitePageProps) {
             <h1 className="sr">Rave’s Parlor London – hair salon</h1>
             <HeroPair left={images.heroLeft} right={images.heroRight} hero={hero} />
             <HeroVideo site={site} large={images.parlor} small={images.split} />
-            <SplitSlide image={images.split} />
             <ParlorSlide site={site} image={images.parlor} />
+            <SplitSlide image={images.split} />
             <ReviewsSlide site={site} reviews={reviews} />
             <ServicesOverview menu={menu} images={images} />
 

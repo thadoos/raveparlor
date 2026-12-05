@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Editable } from "@/components/edit/Editable";
+import { cx } from "@/lib/cx";
 import type { ResolvedImage } from "@/lib/content/view";
 import type { SiteInfo } from "@/lib/data/site";
 import { formatAddressShort, formatHoursSummary } from "@/lib/format";
@@ -12,7 +13,7 @@ interface ParlorSlideProps {
 
 export function ParlorSlide({ site, image }: ParlorSlideProps) {
   return (
-    <section className="slide" id="parlor" data-tone="dark">
+    <section className={cx("slide", styles.slide)} id="parlor" data-tone="dark">
       <div className="layer">
         <Editable target={{ kind: "image", slot: "parlor" }}>
           <Image
