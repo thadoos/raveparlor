@@ -40,13 +40,13 @@
 }
 
 :global(.is-current) .largeTile {
-  transition-delay: 0.05s;
+  transition-delay: 0s;
 }
 :global(.is-current) .videoTile {
-  transition-delay: 0.12s;
+  transition-delay: 0.04s;
 }
 :global(.is-current) .smallTile {
-  transition-delay: 0.19s;
+  transition-delay: 0.08s;
 }
 
 @media (prefers-reduced-motion: reduce) {

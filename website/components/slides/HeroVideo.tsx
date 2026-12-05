@@ -9,7 +9,8 @@ import { formatAddressShort, formatHoursSummary } from "@/lib/format";
 import { REDUCED_MOTION_QUERY } from "@/lib/deck/constants";
 import styles from "./HeroVideo.module.css";
 
-const VIDEO_SRC = "/videos/hero.mp4";
+const VIDEO_DESKTOP_SRC = "/videos/hero-desktop.mp4";
+const VIDEO_MOBILE_SRC = "/videos/hero-mobile.mp4";
 const POSTER_SRC = "/videos/hero-poster.jpg";
 
 interface HeroVideoProps {
@@ -63,7 +64,6 @@ export function HeroVideo({ site, large, small }: HeroVideoProps) {
           <video
             ref={videoRef}
             className={styles.fill}
-            src={VIDEO_SRC}
             poster={POSTER_SRC}
             autoPlay
             muted
@@ -71,7 +71,10 @@ export function HeroVideo({ site, large, small }: HeroVideoProps) {
             playsInline
             preload="auto"
             aria-hidden="true"
-          />
+          >
+            <source src={VIDEO_MOBILE_SRC} media="(max-width: 820px)" type="video/mp4" />
+            <source src={VIDEO_DESKTOP_SRC} type="video/mp4" />
+          </video>
         </div>
         <div className={cx(styles.tile, styles.smallTile)}>
           <Image
