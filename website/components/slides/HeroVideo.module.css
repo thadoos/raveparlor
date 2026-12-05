@@ -85,6 +85,26 @@
   object-fit: cover;
 }
 
+/* medium screens: the video across the top half, the two photos side by side below it */
+@media (min-width: 821px) and (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .videoTile {
+    grid-column: 1 / span 2;
+    grid-row: 1;
+  }
+  .largeTile {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .smallTile {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
 @media (max-width: 820px) {
   .slide {
     padding: calc(var(--head-h) + 4px) 12px 12px;
