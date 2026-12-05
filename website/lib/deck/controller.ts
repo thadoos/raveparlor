@@ -57,7 +57,7 @@ interface TouchState {
 }
 
 const SLIDE_SELECTOR = ".slide, .half";
-const DESKTOP_SLIDES = ".slide";
+const DESKTOP_SLIDES = ".slide:not(.phone-only)";
 const PHONE_SLIDES = ".slide:not(.pair), .half";
 /** Keys typed into these (or inside a `data-deck-ignore` element) are not slide navigation. */
 const IGNORED_KEY_TARGETS = "input, textarea, select, [data-deck-ignore]";

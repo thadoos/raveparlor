@@ -13,7 +13,7 @@ interface ParlorSlideProps {
 
 export function ParlorSlide({ site, image }: ParlorSlideProps) {
   return (
-    <section className={cx("slide", styles.slide)} id="parlor" data-tone="dark">
+    <section className={cx("slide", "phone-only", styles.slide)} id="parlor" data-tone="dark">
       <div className="layer">
         <Editable target={{ kind: "image", slot: "parlor" }}>
           <Image

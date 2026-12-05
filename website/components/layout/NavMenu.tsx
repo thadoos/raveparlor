@@ -21,7 +21,12 @@ export function NavMenu() {
     >
       <nav aria-label="Page sections">
         {MENU_LINKS.map((link) => (
-          <a key={link.href} href={link.href} onClick={close}>
+          <a
+            key={link.href}
+            href={link.href}
+            className={link.phoneOnly ? styles.phoneOnly : undefined}
+            onClick={close}
+          >
             {link.label}
           </a>
         ))}
