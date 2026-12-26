@@ -32,6 +32,9 @@ export function SiteFooter({ site }: SiteFooterProps) {
         <p>{`${formatAddress(site)} · ${formatWhatsAppLine(site)}`}</p>
       </Editable>
       <p>{formatCopyright(site)}</p>
+      <p>
+        Website by <a href="https://studioinkstone.com">Studio Inkstone</a>
+      </p>
     </footer>
   );
 }

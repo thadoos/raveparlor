@@ -31,3 +31,7 @@
   text-transform: uppercase;
   color: var(--color-muted);
 }
+.foot p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
