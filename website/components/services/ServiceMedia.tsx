@@ -6,6 +6,8 @@ import { positionClass } from "@/lib/data/images";
 import type { CategoryKey } from "@/lib/data/services";
 import styles from "./ServiceGrid.module.css";
 
+export const SERVICE_MEDIA_SIZES = "(max-width: 820px) 100vw, 50vw";
+
 interface ServiceMediaProps {
   category: CategoryKey;
   /** The photo; its `position` is the CSS `object-position`, e.g. "50% 30%". */
@@ -24,7 +26,7 @@ export function ServiceMedia({ category, image, tall, animate }: ServiceMediaPro
           src={image.src}
           alt={image.alt}
           fill
-          sizes="(max-width: 820px) 100vw, 50vw"
+          sizes={SERVICE_MEDIA_SIZES}
           className={image.position && positionClass(image.position)}
         />
       </div>

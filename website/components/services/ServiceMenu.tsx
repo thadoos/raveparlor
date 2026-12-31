@@ -1,5 +1,6 @@
 import { MenuHead } from "./MenuHead";
 import { ServiceGrid } from "./ServiceGrid";
+import { ServiceMediaPreload } from "./ServiceMediaPreload";
 import styles from "./ServiceMenu.module.css";
 import { ServiceTabs } from "./ServiceTabs";
 
@@ -16,6 +17,7 @@ export function ServiceMenu() {
       <ServiceTabs />
       <MenuHead />
       <ServiceGrid />
+      <ServiceMediaPreload />
     </section>
   );
 }
