@@ -60,7 +60,9 @@ export function ServicesOverview({ menu, images }: ServicesOverviewProps) {
             accessible name "Our Services" and are not rendered inside the flex container. */}
         <span>Our</span>{" "}
         <span className={styles.tag} aria-hidden="true">
-          <span className={styles.tagIn}>Book now</span>
+          <span className={styles.tagIn}>
+            <span className={styles.tagText}></span>
+          </span>
         </span>{" "}
         <span>Services</span>
       </Reveal>
@@ -78,7 +80,7 @@ export function ServicesOverview({ menu, images }: ServicesOverviewProps) {
                   </span>
                   <Image
                     src={image.src}
-                    alt=""
+                    alt={image.alt}
                     fill
                     sizes="(max-width: 1024px) 50vw, 25vw"
                     className={image.position && positionClass(image.position)}

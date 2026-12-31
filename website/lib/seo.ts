@@ -30,13 +30,6 @@ export interface CityLd {
   name: string;
 }
 
-export interface AggregateRatingLd {
-  "@type": "AggregateRating";
-  ratingValue: string;
-  reviewCount: number;
-  bestRating: string;
-}
-
 export interface OfferLd {
   "@type": "Offer";
   itemOffered: { "@type": "Service"; name: string; description: string };
@@ -59,7 +52,6 @@ export interface HairSalonLd {
   logo: string;
   priceRange?: string;
   areaServed: readonly CityLd[];
-  aggregateRating: AggregateRatingLd;
   hasOfferCatalog: OfferCatalogLd;
   telephone: string;
   address: PostalAddressLd;
@@ -159,12 +151,6 @@ export function buildHairSalonLd(
       { "@type": "City", name: site.address.town },
       { "@type": "City", name: "London" },
     ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: site.googleRating.score,
-      reviewCount: site.googleRating.reviews,
-      bestRating: "5",
-    },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Services",

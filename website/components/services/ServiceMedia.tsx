@@ -22,7 +22,7 @@ export function ServiceMedia({ category, image, tall, animate }: ServiceMediaPro
       <div className={cx(styles.media, tall && styles.tall, animate && styles.enter)}>
         <Image
           src={image.src}
-          alt=""
+          alt={image.alt}
           fill
           sizes="(max-width: 820px) 100vw, 50vw"
           className={image.position && positionClass(image.position)}

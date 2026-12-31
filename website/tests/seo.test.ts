@@ -128,14 +128,8 @@ describe("buildHairSalonLd", () => {
     ]);
   });
 
-  it("reports the Google rating", () => {
-    expect(ld.aggregateRating).toEqual({
-      "@type": "AggregateRating",
-      ratingValue: site.googleRating.score,
-      reviewCount: site.googleRating.reviews,
-      bestRating: "5",
-    });
-    expect(typeof ld.aggregateRating.reviewCount).toBe("number");
+  it("does not report an aggregate rating", () => {
+    expect(ld).not.toHaveProperty("aggregateRating");
   });
 
   it("derives the price range from the menu", () => {

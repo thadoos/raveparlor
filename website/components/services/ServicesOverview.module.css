@@ -78,6 +78,9 @@
   border-left: 0;
   border-top: 0;
 }
+.tagText::before {
+  content: "Book now";
+}
 .grid {
   width: 100%;
   max-width: min(var(--layout-max), calc((100vh - 400px) * 4 + 84px));
