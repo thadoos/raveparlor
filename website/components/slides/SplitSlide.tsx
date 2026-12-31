@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { Editable } from "@/components/edit/Editable";
+import { DeferredImage } from "@/components/ui/DeferredImage";
 import { cx } from "@/lib/cx";
 import type { ResolvedImage } from "@/lib/content/view";
 import styles from "./SplitSlide.module.css";
@@ -14,13 +14,12 @@ export function SplitSlide({ image }: SplitSlideProps) {
       <div className={cx("layer", styles.grid)}>
         <figure>
           <Editable target={{ kind: "image", slot: "split" }}>
-            <Image
+            <DeferredImage
               src={image.src}
               alt={image.alt}
               fill
               sizes="(max-width: 820px) 100vw, 50vw"
               style={{ objectPosition: image.position }}
-              loading="eager"
             />
           </Editable>
           <div className="scrim"></div>

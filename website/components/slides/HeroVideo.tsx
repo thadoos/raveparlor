@@ -1,12 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef } from "react";
+import { DeferredImage } from "@/components/ui/DeferredImage";
 import { cx } from "@/lib/cx";
 import type { ResolvedImage } from "@/lib/content/view";
 import type { SiteInfo } from "@/lib/data/site";
 import { formatAddressShort, formatHoursSummary } from "@/lib/format";
 import { REDUCED_MOTION_QUERY } from "@/lib/deck/constants";
+import { usePageLoaded } from "@/lib/hooks/use-page-loaded";
 import styles from "./HeroVideo.module.css";
 
 const VIDEO_DESKTOP_SRC = "/videos/hero-desktop.mp4";
@@ -21,10 +22,11 @@ interface HeroVideoProps {
 
 export function HeroVideo({ site, large, small }: HeroVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const pageLoaded = usePageLoaded();
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || !pageLoaded) return;
     const query = window.matchMedia(REDUCED_MOTION_QUERY);
     const sync = () => {
       if (query.matches) video.pause();
@@ -33,13 +35,13 @@ export function HeroVideo({ site, large, small }: HeroVideoProps) {
     sync();
     query.addEventListener("change", sync);
     return () => query.removeEventListener("change", sync);
-  }, []);
+  }, [pageLoaded]);
 
   return (
     <section className={cx("slide", styles.slide)} data-tone="light">
       <div className={styles.grid}>
         <div className={cx(styles.tile, styles.largeTile)}>
-          <Image
+          <DeferredImage
             src={large.src}
             alt={large.alt}
             fill
@@ -65,11 +67,10 @@ export function HeroVideo({ site, large, small }: HeroVideoProps) {
             ref={videoRef}
             className={styles.fill}
             poster={POSTER_SRC}
-            autoPlay
             muted
             loop
             playsInline
-            preload="auto"
+            preload="none"
             aria-hidden="true"
           >
             <source src={VIDEO_MOBILE_SRC} media="(max-width: 820px)" type="video/mp4" />
@@ -77,7 +78,7 @@ export function HeroVideo({ site, large, small }: HeroVideoProps) {
           </video>
         </div>
         <div className={cx(styles.tile, styles.smallTile)}>
-          <Image
+          <DeferredImage
             src={small.src}
             alt={small.alt}
             fill
