@@ -2,20 +2,20 @@
 
 import { Editable } from "@/components/edit/Editable";
 import { useSiteView } from "@/components/site/site-view-context";
+import type { CategoryKey } from "@/lib/data/services";
 import styles from "./MenuHead.module.css";
-import { useServiceCategory } from "./services-context";
 
-/** Title and intro of the active category. */
-export function MenuHead() {
-  const { category } = useServiceCategory();
+interface MenuHeadProps {
+  category: CategoryKey;
+}
+
+export function MenuHead({ category }: MenuHeadProps) {
   const { name, intro } = useSiteView().menu[category];
   return (
     <div className={styles.head}>
-      <h2 className={styles.title} id="mn-title">
-        {name}
-      </h2>
+      <h2 className={styles.title}>{name}</h2>
       <Editable target={{ kind: "intro", category }}>
-        <div className={styles.intro} id="mn-intro">
+        <div className={styles.intro}>
           {intro.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}

@@ -48,7 +48,7 @@ export function ServiceTabs() {
             id={`mn-tab-${key}`}
             data-cat={key}
             aria-selected={selected}
-            aria-controls="mn-grid"
+            aria-controls={`mn-panel-${key}`}
             tabIndex={selected ? 0 : -1}
             onClick={() => setCategory(key, { animate: true })}
           >

@@ -1,10 +1,9 @@
-import { MenuHead } from "./MenuHead";
-import { ServiceGrid } from "./ServiceGrid";
+import { CATEGORY_ORDER } from "@/lib/data/services";
 import { ServiceMediaPreload } from "./ServiceMediaPreload";
 import styles from "./ServiceMenu.module.css";
+import { ServicePanel } from "./ServicePanel";
 import { ServiceTabs } from "./ServiceTabs";
 
-/** The service menu section: category tabs, the active category's title and intro, and its cards. */
 export function ServiceMenu() {
   return (
     <section
@@ -12,11 +11,12 @@ export function ServiceMenu() {
       id="service-menu"
       data-tone="light"
       data-blur
-      aria-labelledby="mn-title"
+      aria-label="Service menu"
     >
       <ServiceTabs />
-      <MenuHead />
-      <ServiceGrid />
+      {CATEGORY_ORDER.map((category) => (
+        <ServicePanel key={category} category={category} />
+      ))}
       <ServiceMediaPreload />
     </section>
   );
