@@ -33,5 +33,5 @@ export function serviceMessage({
   const what = cut ? `${name} (${cut})` : name;
   if (!chooseBarber) return `Hi, I'd like to book ${what}.`;
   if (barber) return `Hi, I'd like to book ${what} with ${barber}.`;
-  return `Hi, I'd like to book ${what}. Any barber is fine.`;
+  return `Hi, I'd like to book ${what}. Any stylist is fine.`;
 }

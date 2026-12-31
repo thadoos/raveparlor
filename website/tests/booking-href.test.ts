@@ -50,7 +50,7 @@ describe("bookingMessage", () => {
         selection: { barberId: null, cut: "Gentleman", row: 3, col: 0 },
         defaultWhatsApp: DEFAULT_NUMBER,
       }),
-    ).toBe("Hi, I'd like to book Cutting and Finishing (Gentleman). Any barber is fine.");
+    ).toBe("Hi, I'd like to book Cutting and Finishing (Gentleman). Any stylist is fine.");
   });
 
   it("names the barber picked on a single-price service", () => {
@@ -72,7 +72,7 @@ describe("bookingMessage", () => {
         selection: null,
         defaultWhatsApp: DEFAULT_NUMBER,
       }),
-    ).toBe("Hi, I'd like to book Up-do Hairdressing. Any barber is fine.");
+    ).toBe("Hi, I'd like to book Up-do Hairdressing. Any stylist is fine.");
     expect(
       bookingMessage({
         item: item("cut", "Up-do Hairdressing"),
@@ -158,7 +158,7 @@ describe("bookingHref", () => {
     };
     expect(bookingHref(options).startsWith(`https://wa.me/${DEFAULT_NUMBER}?text=`)).toBe(true);
     expect(bookingMessage(options)).toBe(
-      "Hi, I'd like to book Cutting and Finishing (Ladies). Any barber is fine.",
+      "Hi, I'd like to book Cutting and Finishing (Ladies). Any stylist is fine.",
     );
   });
 });

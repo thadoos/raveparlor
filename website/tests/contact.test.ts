@@ -16,7 +16,7 @@ describe("serviceMessage", () => {
   it("says any barber is fine when there is no preference", () => {
     expect(
       serviceMessage({ service: "Up-do Hairdressing", barber: null, chooseBarber: true }),
-    ).toBe("Hi, I'd like to book Up-do Hairdressing. Any barber is fine.");
+    ).toBe("Hi, I'd like to book Up-do Hairdressing. Any stylist is fine.");
   });
 
   it("leaves the barber out for a service without per-barber prices", () => {
@@ -41,7 +41,7 @@ describe("serviceMessage", () => {
         chooseBarber: true,
         cut: "Ladies",
       }),
-    ).toBe("Hi, I'd like to book Cutting and Finishing (Ladies). Any barber is fine.");
+    ).toBe("Hi, I'd like to book Cutting and Finishing (Ladies). Any stylist is fine.");
   });
 
   it("replaces every ' & ' with ' and '", () => {
