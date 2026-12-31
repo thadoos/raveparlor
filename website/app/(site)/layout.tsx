@@ -16,8 +16,8 @@ const DECK_RESTORE_SCRIPT = `try{if(sessionStorage.getItem("${POSITION_KEY}"))do
 
 export async function generateMetadata(): Promise<Metadata> {
   const { site } = await getSiteView();
-  const description = `Luxury Asian hair salon in ${site.address.town}, London. Cut, colour, perm and treatments by appointment.`;
-  const title = `${SITE_SHORT_NAME} | Asian Hair Salon in ${site.address.town}, London`;
+  const description = `Asian hair salon in ${site.address.town}, London. Experienced hairdressers for cuts, colour, perms and treatments, by appointment.`;
+  const title = `${SITE_SHORT_NAME} | Asian Hair Salon & Hairdressers, ${site.address.town}`;
   return {
     metadataBase: new URL(SITE_URL),
     title: { default: title, template: `%s | ${site.brandName}` },
